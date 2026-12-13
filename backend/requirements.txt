@@ -1,0 +1,21 @@
+# Tested together on Python 3.12 (2026-11-11). Parts 1 and 2.
+fastapi==0.162.2
+uvicorn==0.54.0
+python-multipart==0.0.33
+pydantic==2.14.3
+pydantic-settings==2.16.2
+sqlmodel==0.0.48
+SQLAlchemy==2.1.8
+pdfplumber==0.11.10
+python-docx==1.2.0
+httpx==0.28.1
+iocsearcher==3.1.1
+lxml==6.1.3
+# Part 5 (tested together with Python 3.13 on 2026-11-13): pySigma must stay below 2 for the Elastic backend.
+pySigma==1.5.1
+pysigma-backend-splunk==2.1.0
+pysigma-backend-elasticsearch==2.1.1
+pysigma-backend-kusto==1.0.1
+yara-x==1.23.0
+
+psycopg2-binary
