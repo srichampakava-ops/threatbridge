@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     groq_api_key_analysis: SecretStr | None = None
     groq_api_key_rules: SecretStr | None = None
     groq_api_key_playbooks: SecretStr | None = None
-    groq_model: str = "mistralai/mistral-large-4-1t-a52b"
+    groq_model: str = "openai/gpt-oss-120b"
     groq_reasoning_effort: str = "low"  # gpt-oss: low, medium, or high; Mistral Large 4: none or high
     groq_min_max_tokens: int = 8000  # reasoning tokens count against max_tokens when thinking is on
     daily_token_cap: int = 2_000_000  # per key: each purpose with its own key gets its own budget
