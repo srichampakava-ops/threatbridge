@@ -88,9 +88,9 @@ def call_json(session: Session, system: str, user: str, validate: Callable[[dict
         elif s.groq_model.startswith("mistralai/mistral-large-4"):
             # NVIDIA NIM rejects reasoning_effort "none" for this model with a 400 ("Invalid request").
             # Only send it when thinking is wanted, and leave room for the thinking tokens.
-         if s.groq_reasoning_effort.strip().lower() == "high":
-            body["reasoning_effort"] = "high"
-            body["max_tokens"] = max(max_tokens, s.groq_min_max_tokens)
+            if s.groq_reasoning_effort.strip().lower() == "high":
+               body["reasoning_effort"] = "high"
+               body["max_tokens"] = max(max_tokens, s.groq_min_max_tokens)
         try:
             r = httpx.post(s.llm_base_url, json=body, headers=headers, timeout=90, follow_redirects=False)
         except httpx.HTTPError:
